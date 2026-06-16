@@ -1,0 +1,57 @@
+# Deep Gas Extractor Mod — deposit overrides
+# ─────────────────────────────────────────────────────────────────────────────
+# Re-balances the giant planets' atmospheric NITROGEN so the Deep Gas Extractor (facilities.yaml /
+# DeepGasExtractor.cs) makes the ICE GIANTS the clearly-superior nitrogen source, without any per-body
+# special-casing in code — the share-weighting math does the rest.
+#
+# The orbital extractor splits its haul by each gas's mass share, and the Deep Atmoscoop multiplies
+# nitrogen's share by [DeepAtmoscoop] NitrogenWeight (250). So the only knob that matters is each body's
+# RAW nitrogen fraction. We set:
+#   Neptune & Uranus → 4.0% nitrogen   (a bit unrealistic, but enough to dominate game-balance-wise)
+#   Jupiter          → 0.5% nitrogen   (reduced from the stock 0.84%, so the gas giant is the weak source)
+#
+# Resulting effective nitrogen share after the ×250 weighting (eff = rawW/(rawW + (1-raw))):
+#   4.0% → 91.2% of the haul   (Neptune, Uranus)
+#   0.5% → 55.7% of the haul   (Jupiter)
+# Since the extraction budget is equal across all giants, the ice giants mine nitrogen ~1.64× faster than
+# Jupiter — clearly the premier source. (Solved from each body's non-nitrogen gas mass: N = others·p/(1−p).
+# Neptune others 3.733B → 155.6M; Uranus others 18.225B → 759.4M; Jupiter others 74.367B → 373.7M.)
+#
+# FORMAT: object form (body-level `overwrite: false` + per-entry `overwrite: true`) modifies just the
+# matching nitrogen Gas row's amount in place; the bare-array form would trigger a FULL body wipe/reseed.
+# MiningFactor is omitted so each row keeps its stock value (it doesn't affect orbital extraction anyway).
+# Exploration is left as shipped (unexplored until surveyed). NOTE: deposit overrides reliably apply on a
+# NEW game; an already-instantiated body in an old save may not pick up the change.
+
+NEPTUNE:
+  overwrite: false
+  deposits:
+    - resourceId: id_resource_nitrogen
+      state: Gas
+      amount: 155600000.0
+      explorationLevel: 0.0
+      preliminaryExplored: false
+      forcePrimary: false
+      overwrite: true
+
+URANUS:
+  overwrite: false
+  deposits:
+    - resourceId: id_resource_nitrogen
+      state: Gas
+      amount: 759400000.0
+      explorationLevel: 0.0
+      preliminaryExplored: false
+      forcePrimary: false
+      overwrite: true
+
+JUPITER:
+  overwrite: false
+  deposits:
+    - resourceId: id_resource_nitrogen
+      state: Gas
+      amount: 373700000.0
+      explorationLevel: 0.0
+      preliminaryExplored: false
+      forcePrimary: false
+      overwrite: true

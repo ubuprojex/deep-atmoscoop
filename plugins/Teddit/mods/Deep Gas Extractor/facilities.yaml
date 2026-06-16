@@ -1,0 +1,49 @@
+# Deep Gas Extractor Mod
+# ─────────────────────────────────────────────────────────────────────────────
+# Adds one building — the Deep Gas Extractor (id_facility_deep_atmoscoop) — a nitrogen-biased orbital gas
+# extractor for gas/ice giants. It exists so the giants become a viable NITROGEN source: in the base game
+# the only good nitrogen is Titan, and the vanilla atmoscoop splits its haul by raw atmospheric mass share,
+# so on a giant that's ~99% helium/hydrogen it pulls almost no nitrogen.
+#
+# It is a REAL OrbitalGasExtractorFacility (facilityItemClass below), so the game drives it exactly like the
+# vanilla atmoscoop (build_space_atmoscoop): pressure-scaled throughput, scoops every atmospheric gas in
+# proportion to its mass share, depletes the body's gas reserve, routes the haul to orbital storage.
+#
+# The ONE difference is supplied by the plugin (DeepGasExtractor.cs): a Harmony prefix on
+# ObjectInfoData.UpdateMiningOrbitalGasExtractor that — only for THIS descriptor — multiplies nitrogen's
+# weight in the proportional split by [DeepAtmoscoop] NitrogenWeight (default 250) and renormalises, and
+# scales the budget by ThroughputMultiplier. So it still scoops helium-3 etc. as byproducts, but nitrogen
+# dominates the haul — modelling the nitrogen/ammonia-richer layers deep in a giant's atmosphere.
+#
+# Because Teddit's FacilityCreator doesn't parse the OrbitalGasExtractorField* descriptor fields (so they'd
+# default to 0), the plugin copies them from the vanilla atmoscoop descriptor at load
+# (DeepGasExtractor.CopyExtractorFields). facilityItemClass: OrbitalGasExtractorFacility is resolved by
+# Teddit's ResolveItemClassType (it searches the game assembly by class name). specialAbility stays None
+# with parameter 0.1, exactly like the vanilla atmoscoop. The internal id keeps the game-files term
+# "atmoscoop"; the in-game display name is "Deep Gas Extractor".
+
+id_facility_deep_atmoscoop:
+  isLocked: true
+  facilityType: Mining
+  possiblePlacement: Orbit
+  iconRef: build_orbital_gas_extractor
+  name: Deep Gas Extractor
+  description: An orbital extractor with a long descent tether that reaches the dense, nitrogen-rich layers deep beneath a gas or ice giant's cloud tops, where ammonia and other nitrogen compounds concentrate. It harvests the same atmosphere as a standard orbital gas extractor, but its intake is tuned to preferentially capture nitrogen — turning the giants into a viable nitrogen supply. Richest on the ice giants (Uranus, Neptune).
+  # ~10x the vanilla atmoscoop's cost — build 150 alloys / 20 polymers / 10 electronics -> 1500 / 200 / 100,
+  # maintenance 1/day -> 10/day — but ~100x its throughput (via [DeepAtmoscoop] ThroughputMultiplier in the
+  # plugin). (id_resource_steel = ALLOYS, id_resource_plastic = POLYMERS, id_resource_chips = electronics.)
+  maintenanceCostPerDay: 10.0
+  energyConsumption: 0.0
+  needWorkersToWork: 0
+  specialAbility: None
+  specialAbilityParameter: 0.1
+  blockStacking: false
+  facilityItemClass: OrbitalGasExtractorFacility
+  timeToBuildInDays: 180.0
+  constructionEquipmentCountIsRequired: true
+  buildCost: 0.0
+  buildResources:
+    id_resource_steel: 1500
+    id_resource_plastic: 200
+    id_resource_chips: 100
+    id_resource_alloy: 200   # EXOTIC ALLOYS (id_resource_alloy; id_resource_steel is plain ALLOYS)

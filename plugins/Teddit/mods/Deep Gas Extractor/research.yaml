@@ -1,0 +1,11 @@
+# Deep Gas Extractor Mod — research gating
+# ─────────────────────────────────────────────────────────────────────────────
+# The Deep Gas Extractor is an upgraded orbital gas extractor, so it unlocks with the base atmoscoop's tech
+# (research_mine_atmoscoop). This PATCHES the existing base-game research: replaceUnlocks is omitted
+# (defaults false), so our UnlockFacility entry is APPENDED to the tech's existing unlocks
+# (build_space_atmoscoop) rather than replacing them. Move this to a later tech if it unlocks too early.
+
+research_mine_atmoscoop:
+  unlocks:
+    - action: UnlockFacility
+      id: id_facility_deep_atmoscoop

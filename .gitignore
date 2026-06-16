@@ -1,0 +1,17 @@
+# Build intermediates (the distributable build output under plugins/ is kept)
+bin/
+obj/
+
+# Debug symbols
+*.pdb
+
+# Local dev/handoff notes — not for the public repo
+CLAUDE.md
+
+# IDE / OS cruft
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
